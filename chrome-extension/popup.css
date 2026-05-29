@@ -1,0 +1,27 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #0d0f14;
+  color: #e0e0e0;
+  width: 280px;
+  padding: 20px;
+}
+.popup-container { display: flex; flex-direction: column; gap: 14px; }
+.popup-header { display: flex; align-items: center; gap: 10px; }
+.popup-header h1 { font-size: 16px; font-weight: 600; background: linear-gradient(135deg, #7C5CFC, #4F8EF7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.popup-status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.5); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.dot.disconnected { background: #555; }
+.dot.connected { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+.dot.connecting { background: #facc15; animation: pulse 1s infinite; }
+.primary-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: #fff;
+  background: linear-gradient(135deg, #7C5CFC, #4F8EF7);
+  transition: opacity 0.2s, transform 0.1s;
+}
+.primary-btn:hover { opacity: 0.9; }
+.primary-btn:active { transform: scale(0.97); }
+.hint { font-size: 11px; color: rgba(255,255,255,0.35); text-align: center; line-height: 1.4; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }

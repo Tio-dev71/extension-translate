@@ -1,0 +1,48 @@
+[package]
+name = "my-translator"
+version = "0.5.3"
+description = "Personal Real-time Speech Translator"
+authors = ["tiodev71"]
+edition = "2021"
+
+[lib]
+name = "my_translator_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+chrono = "0.4"
+cpal = "0.15"
+reqwest = { version = "0.12", features = ["rustls-tls"] }
+uuid = { version = "1", features = ["v4"] }
+base64 = "0.22"
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+http = "1"
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+
+# macOS: ScreenCaptureKit for system audio
+[target.'cfg(target_os = "macos")'.dependencies]
+tauri = { version = "2", features = ["macos-private-api"] }
+screencapturekit = "1.5"
+
+# Windows: WASAPI for system audio (legacy loopback only)
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Media_Audio",
+  "Win32_System_Com",
+  "Win32_Foundation",
+] }
+
+[target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
+tauri-plugin-updater = "2.10.0"
+tauri-plugin-process = "2"
