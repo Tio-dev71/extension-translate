@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiodev - TranslatorApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+  <script src="js/crypto.js"></script>
+</head>
+
+<body>
+  <!-- ═══════════════ OVERLAY VIEW ═══════════════ -->
+  <div id="overlay-view" class="view active">
+    <div class="control-bar">
+      <button id="btn-settings" class="icon-btn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+
+      <div class="status-area">
+        <span id="status-indicator" class="status-dot disconnected"></span>
+        <span id="status-text" class="status-text">Ready</span>
+      </div>
+
+      <div class="source-controls">
+        <button id="btn-source-tab" class="source-btn active" title="Capture from Tab">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+        </button>
+        <button id="btn-source-mic" class="source-btn" title="Capture from Mic">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+            <line x1="8" y1="23" x2="16" y2="23" />
+          </svg>
+        </button>
+      </div>
+
+      <button id="btn-start" class="action-btn" title="Start/Stop">
+        <svg id="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3" />
+        </svg>
+        <svg id="icon-stop" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+        </svg>
+      </button>
+
+      <button id="btn-tts" class="tts-action-btn" title="TTS Narration">
+        <svg id="icon-tts-off" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          <line x1="9" y1="10" x2="15" y2="10" />
+        </svg>
+        <svg id="icon-tts-on" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          <path d="M9 10h2" />
+          <path d="M13 8v4" />
+          <path d="M15 10h1" />
+        </svg>
+        <span class="tts-label">TTS</span>
+      </button>
+
+      <div class="toolbar-group">
+        <button id="btn-clear" class="icon-btn" title="Clear">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          </svg>
+        </button>
+        <button id="btn-copy" class="icon-btn" title="Copy">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+        <button id="btn-sessions" class="icon-btn" title="Sessions">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </button>
+        <button id="btn-vocabulary" class="icon-btn" title="Vocabulary Notes">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            <line x1="8" y1="7" x2="16" y2="7" />
+            <line x1="8" y1="11" x2="14" y2="11" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Transcript Area -->
+    <div id="transcript-container">
+      <div id="transcript-content">
+        <div class="transcript-placeholder">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+            <line x1="8" y1="23" x2="16" y2="23" />
+          </svg>
+          <p>Press ▶ to start</p>
+        </div>
+      </div>
+      
+      <!-- Interview Assistant Panel -->
+      <div id="interview-panel" style="display:none;">
+        <div class="interview-header">
+          <span>AI Interview Assistant</span>
+          <button id="btn-close-interview" class="icon-btn small">✕</button>
+        </div>
+        <div id="interview-suggestions" class="interview-body"></div>
+      </div>
+    </div>
+
+    <!-- Floating controls -->
+    <div class="floating-controls">
+      <div class="font-controls">
+        <button id="btn-font-down" class="float-btn" title="Decrease font size">A−</button>
+        <span id="font-size-display" class="font-size-label">16</span>
+        <button id="btn-font-up" class="float-btn" title="Increase font size">A+</button>
+      </div>
+      <div class="color-controls">
+        <button class="color-dot active" data-color="#ffffff" title="White" style="background:#ffffff;"></button>
+        <button class="color-dot" data-color="#ffd700" title="Yellow" style="background:#ffd700;"></button>
+        <button class="color-dot" data-color="#00e5ff" title="Cyan" style="background:#00e5ff;"></button>
+      </div>
+      <button id="btn-view-mode" class="float-btn" title="Toggle dual view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="18" rx="1" />
+          <rect x="14" y="3" width="7" height="18" rx="1" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SETTINGS VIEW ═══════════════ -->
+  <div id="settings-view" class="view">
+    <div class="settings-header">
+      <button id="btn-back" class="icon-btn" title="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <h2>Settings</h2>
+      <button id="btn-save-settings-top" class="icon-btn save-btn-top" title="Save & Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="settings-body">
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-tab="tab-translation">Translation</button>
+        <button class="settings-tab" data-tab="tab-ai">AI & Ollama</button>
+        <button class="settings-tab" data-tab="tab-display">Display</button>
+        <button class="settings-tab" data-tab="tab-tts">TTS</button>
+        <button class="settings-tab" data-tab="tab-about">About</button>
+      </div>
+
+      <!-- Tab: Translation -->
+      <div class="settings-tab-content active" id="tab-translation">
+        <div class="settings-section">
+          <span class="field-label">STT Provider</span>
+          <select id="select-stt-provider">
+            <option value="webspeech">🎙️ Web Speech API (Free)</option>
+            <option value="deepgram">⚡ Deepgram (Fast)</option>
+            <option value="soniox">✨ Soniox (Premium Accuracy)</option>
+          </select>
+        </div>
+
+        <div class="settings-section" id="section-deepgram-key">
+          <span class="field-label">Deepgram API Key</span>
+          <div class="input-group">
+            <input type="password" id="input-deepgram-key" placeholder="Enter Deepgram key..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="settings-section" id="section-soniox-key" style="display:none;">
+          <span class="field-label">Soniox API Key</span>
+          <div class="input-group">
+            <input type="password" id="input-soniox-key" placeholder="Enter Soniox key..." autocomplete="off">
+          </div>
+        </div>
+
+        <div class="settings-section" id="section-languages">
+          <div id="section-oneway-langs" class="field-row">
+            <div class="field">
+              <span class="field-label">Source Language</span>
+              <select id="select-source-lang">
+                <option value="auto">Auto-detect</option>
+                <optgroup label="Popular">
+                  <option value="en">English</option>
+                  <option value="ja">Japanese</option>
+                  <option value="ko">Korean</option>
+                  <option value="zh">Chinese</option>
+                  <option value="vi">Vietnamese</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <span class="field-label">Target Language</span>
+              <select id="select-target-lang">
+                <optgroup label="Popular">
+                  <option value="vi">Vietnamese</option>
+                  <option value="en">English</option>
+                  <option value="ja">Japanese</option>
+                  <option value="ko">Korean</option>
+                  <option value="zh">Chinese</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: AI & Ollama -->
+      <div class="settings-tab-content" id="tab-ai">
+        <div class="settings-section">
+          <label class="checkbox-option">
+            <input type="checkbox" id="check-ollama-enabled">
+            <span class="checkbox-label">Enable Offline AI (Ollama)</span>
+          </label>
+          <p class="hint">Use local LLM for translation and interview assistance.</p>
+        </div>
+
+        <div id="section-ollama-details" style="display:none;">
+          <div class="settings-section">
+            <span class="field-label">Ollama Server URL</span>
+            <input type="text" id="input-ollama-url" placeholder="http://localhost:11434">
+          </div>
+          <div class="settings-section">
+            <span class="field-label">Model Name</span>
+            <input type="text" id="input-ollama-model" placeholder="llama3">
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Display -->
+      <div class="settings-tab-content" id="tab-display">
+        <div class="settings-section">
+          <div class="slider-field">
+            <span class="field-label">Font Size</span>
+            <input type="range" id="range-font-size" min="12" max="140" value="16">
+            <span id="font-size-value" class="range-value">16px</span>
+          </div>
+          <div class="slider-field">
+            <span class="field-label">Max Lines</span>
+            <input type="range" id="range-max-lines" min="2" max="15" value="5">
+            <span id="max-lines-value" class="range-value">5</span>
+          </div>
+          <label class="checkbox-option" style="margin-top: 8px;">
+            <input type="checkbox" id="check-show-original" checked>
+            <span class="checkbox-label">Show original text</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Tab: TTS -->
+      <div class="settings-tab-content" id="tab-tts">
+        <div class="settings-section">
+          <span class="field-label">Provider</span>
+          <select id="select-tts-provider">
+            <option value="webspeech">🎙️ Web Speech — Free (Built-in)</option>
+            <option value="google">🌐 Google Chirp 3 HD — Premium</option>
+            <option value="elevenlabs">✨ ElevenLabs — Premium</option>
+          </select>
+          <p class="hint" id="tts-provider-hint">Free, uses browser built-in voices — no API key needed</p>
+        </div>
+
+        <div class="settings-section" id="tts-elevenlabs-settings" style="display:none;">
+          <span class="field-label">ElevenLabs API Key</span>
+          <div class="input-group">
+            <input type="password" id="input-elevenlabs-key" placeholder="Enter key..." autocomplete="off">
+          </div>
+          <div class="field" style="margin-top: 8px;">
+            <span class="field-label">Voice</span>
+            <select id="select-tts-voice">
+              <option value="21m00Tcm4TlvDq8ikWAM">Rachel — Female</option>
+              <option value="EXAVITQu4vr4xnSDxMaL">Sarah — Female</option>
+              <option value="onwK4e9ZLuTAKqWW03F9">Daniel — Male</option>
+              <option value="pNInz6obpgDQGcFmaJgB">Adam — Male</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-section" id="tts-google-settings" style="display:none;">
+          <span class="field-label">Google Cloud API Key</span>
+          <div class="input-group">
+            <input type="password" id="input-google-tts-key" placeholder="AIzaSy..." autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: About -->
+      <div class="settings-tab-content" id="tab-about">
+        <div class="settings-section about-info">
+          <div class="about-app-header">
+            <span class="about-app-name">Tiodev - TranslatorApp</span>
+            <span class="about-app-version">v1.3.0 (Premium)</span>
+          </div>
+          <p class="hint">Real-time speech translator & AI Assistant — Tab & Microphone Capture</p>
+        </div>
+        <div class="settings-section">
+          <span class="field-label">Powered by</span>
+          <div class="about-links">
+            <span style="font-size: 12px; color: rgba(255,255,255,0.5);">⚡ Soniox & Deepgram — AI STT</span>
+            <span style="font-size: 12px; color: rgba(255,255,255,0.5);">🦙 Ollama — Local AI</span>
+            <span style="font-size: 12px; color: rgba(255,255,255,0.5);">🌐 Google Translate — Translation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button id="btn-save-settings" class="primary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          Save & Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ SESSIONS VIEW ═══════════════ -->
+  <div id="sessions-view" class="view">
+    <div class="sessions-header">
+      <button id="btn-sessions-back" class="icon-btn" title="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <span class="sessions-title">Sessions</span>
+    </div>
+    <div id="sessions-list-panel" class="sessions-body">
+      <div id="sessions-list"></div>
+    </div>
+    <div id="session-viewer" class="sessions-body" style="display:none">
+      <div class="session-viewer-header">
+        <button id="btn-session-back-to-list" class="icon-btn" title="Back to list">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+        </button>
+        <span id="session-viewer-title" class="session-viewer-title-text"></span>
+        <button id="btn-session-copy" class="session-copy-btn" title="Copy content">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          Copy
+        </button>
+      </div>
+      <div id="session-viewer-content" class="session-content-scroll"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ VOCABULARY NOTES VIEW ═══════════════ -->
+  <div id="vocabulary-view" class="view">
+    <div class="vocab-header">
+      <button id="btn-vocab-back" class="icon-btn" title="Back">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <div class="vocab-header-info">
+        <span class="vocab-title">Vocabulary Notes</span>
+        <span id="vocab-count" class="vocab-count-badge">0</span>
+      </div>
+      <div class="vocab-header-actions">
+        <button id="btn-vocab-export" class="icon-btn" title="Export All">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </button>
+        <button id="btn-vocab-clear" class="icon-btn" title="Clear All">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="vocab-search-bar">
+      <svg class="vocab-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input type="text" id="vocab-search" placeholder="Tìm từ vựng..." autocomplete="off">
+    </div>
+
+    <div id="vocab-list" class="vocab-list">
+      <!-- Vocabulary cards rendered here -->
+    </div>
+
+    <div id="vocab-empty" class="vocab-empty" style="display:none;">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.25">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <p class="vocab-empty-title">Chưa có từ vựng nào</p>
+      <p class="vocab-empty-hint">Bôi đen từ trên trang web để tra nghĩa và lưu lại</p>
+    </div>
+  </div>
+
+  <script src="js/settings.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/elevenlabs-tts.js"></script>
+  <script src="js/google-tts.js"></script>
+  <script src="js/web-speech-tts.js"></script>
+  <script src="js/deepgram-stt.js"></script>
+  <script src="js/soniox-stt.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/audio-player.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+/* ═══════════════ Transifyr Dictionary Popup ═══════════════ */
+/* All rules use !important to prevent host page CSS from overriding */
+
+#transifyr-dict-popup {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  background: rgba(12, 14, 20, 0.97) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  padding: 0 !important;
+  min-width: 260px !important;
+  max-width: 360px !important;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 40px rgba(139, 92, 246, 0.1) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  color: #f0f0f0 !important;
+  animation: transifyr-dict-appear 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+  line-height: 1.5 !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+  direction: ltr !important;
+  font-size: 14px !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+  white-space: normal !important;
+  overflow: visible !important;
+}
+
+#transifyr-dict-popup * {
+  box-sizing: border-box !important;
+  line-height: inherit !important;
+  text-decoration: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  text-transform: none !important;
+}
+
+#transifyr-dict-popup.hiding {
+  opacity: 0 !important;
+  transform: translateY(4px) scale(0.97) !important;
+  pointer-events: none !important;
+}
+
+/* Arrow indicator */
+#transifyr-dict-popup::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -6px !important;
+  left: 24px !important;
+  width: 12px !important;
+  height: 12px !important;
+  background: rgba(12, 14, 20, 0.97) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  transform: rotate(45deg) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#transifyr-dict-popup.arrow-bottom::before {
+  top: auto !important;
+  bottom: -6px !important;
+  transform: rotate(225deg) !important;
+}
+
+/* Header */
+#transifyr-dict-popup .transifyr-dict-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  padding: 14px 14px 10px 14px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  background: transparent !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-word-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-word {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.01em !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  background: none !important;
+  border: none !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-phonetic {
+  font-size: 12px !important;
+  color: rgba(139, 92, 246, 0.85) !important;
+  font-style: italic !important;
+  letter-spacing: 0.3px !important;
+  background: none !important;
+  border: none !important;
+  font-weight: 400 !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-close {
+  all: unset !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: none !important;
+  border-radius: 7px !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  flex-shrink: 0 !important;
+  margin-left: 8px !important;
+  margin-top: 0 !important;
+  transition: all 0.15s ease !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-close:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Body */
+#transifyr-dict-popup .transifyr-dict-body {
+  padding: 10px 14px 12px 14px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Word type badge */
+#transifyr-dict-popup .transifyr-dict-pos {
+  display: inline-block !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: rgba(59, 130, 246, 0.9) !important;
+  background: rgba(59, 130, 246, 0.12) !important;
+  border: 1px solid rgba(59, 130, 246, 0.2) !important;
+  border-radius: 5px !important;
+  padding: 2px 7px !important;
+  margin-bottom: 8px !important;
+  text-transform: lowercase !important;
+  letter-spacing: 0.3px !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-definitions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-def-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-def-pos {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  color: rgba(139, 92, 246, 0.7) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.8px !important;
+  background: none !important;
+  border: none !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-translation {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500 !important;
+  word-wrap: break-word !important;
+  background: none !important;
+  border: none !important;
+}
+
+/* Loading state */
+#transifyr-dict-popup .transifyr-dict-loading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 0 !important;
+  background: none !important;
+  border: none !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-loading-dots {
+  display: flex !important;
+  gap: 4px !important;
+  background: none !important;
+  border: none !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-loading-dots span {
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: rgba(139, 92, 246, 0.6) !important;
+  animation: transifyr-dot-bounce 1.2s ease infinite !important;
+  border: none !important;
+  display: block !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-loading-dots span:nth-child(2) {
+  animation-delay: 0.15s !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-loading-dots span:nth-child(3) {
+  animation-delay: 0.3s !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-loading-text {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  background: none !important;
+  border: none !important;
+}
+
+/* Footer / Actions */
+#transifyr-dict-popup .transifyr-dict-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 9px 14px 11px 14px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-brand {
+  font-size: 10px !important;
+  color: rgba(255, 255, 255, 0.18) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.8px !important;
+  text-transform: uppercase !important;
+  background: none !important;
+  border: none !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-save-btn {
+  all: unset !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 6px 14px !important;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(59, 130, 246, 0.18)) !important;
+  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  border-radius: 8px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  cursor: pointer !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  transition: all 0.2s ease !important;
+  letter-spacing: 0.2px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-save-btn:hover {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.32), rgba(59, 130, 246, 0.32)) !important;
+  border-color: rgba(139, 92, 246, 0.5) !important;
+  color: #fff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2) !important;
+}
+
+#transifyr-dict-popup .transifyr-dict-save-btn.saved {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  color: #10b981 !important;
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+/* ─── Animations ──────────────────────────── */
+
+@keyframes transifyr-dict-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes transifyr-dot-bounce {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}

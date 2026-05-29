@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Microphone Permission — My Translator</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: 24px;
+    }
+
+    p {
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    button {
+      background: #6366f1;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+    }
+
+    .success {
+      color: #4ade80;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div id="request-ui">
+      <h1>🎙️ Cấp quyền Microphone</h1>
+      <p>Vui lòng bấm nút bên dưới và chọn <strong>"Cho phép" (Allow)</strong> khi trình duyệt hỏi để bắt đầu sử dụng
+        tính năng dịch giọng nói miễn phí.</p>
+      <button id="btn-request">Cho phép Microphone</button>
+    </div>
+    <div id="success-ui" class="success">
+      <h1>✅ Đã cấp quyền thành công!</h1>
+      <p>Bây giờ bạn có thể đóng tab này và quay lại Side Panel để bắt đầu dịch.</p>
+      <button onclick="window.close()">Đóng Tab này</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('btn-request').addEventListener('click', async () => {
+      try {
+        await navigator.mediaDevices.getUserMedia({ audio: true });
+        document.getElementById('request-ui').style.display = 'none';
+        document.getElementById('success-ui').style.display = 'block';
+
+        // Gửi thông báo cho background hoặc sidepanel nếu cần
+        chrome.runtime.sendMessage({ type: 'permission-granted' });
+
+        // Tự động đóng sau 2 giây
+        setTimeout(() => window.close(), 2000);
+      } catch (err) {
+        alert('Lỗi: ' + err.message + '\nVui lòng kiểm tra cài đặt trình duyệt.');
+      }
+    });
+  </script>
+</body>
+
+</html>
