@@ -1,0 +1,103 @@
+{
+  "appName": {
+    "message": "Tiodev - TranslatorApp",
+    "description": "Name of the extension"
+  },
+  "appDesc": {
+    "message": "Professional real-time speech translation and AI assistance. Powered by Soniox, Deepgram & Ollama.",
+    "description": "Description of the extension"
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "statusReady": {
+    "message": "Ready"
+  },
+  "statusListening": {
+    "message": "Capturing Audio..."
+  },
+  "tabTranslation": {
+    "message": "Translation"
+  },
+  "tabAi": {
+    "message": "AI & Ollama"
+  },
+  "tabDisplay": {
+    "message": "Display"
+  },
+  "tabTts": {
+    "message": "TTS"
+  },
+  "tabAbout": {
+    "message": "About"
+  },
+  "labelSttProvider": {
+    "message": "STT Provider"
+  },
+  "labelDeepgramKey": {
+    "message": "Deepgram API Key"
+  },
+  "labelSonioxKey": {
+    "message": "Soniox API Key"
+  },
+  "labelSourceLang": {
+    "message": "Source Language"
+  },
+  "labelTargetLang": {
+    "message": "Target Language"
+  },
+  "labelEnableOllama": {
+    "message": "Enable Offline AI (Ollama)"
+  },
+  "labelOllamaUrl": {
+    "message": "Ollama Server URL"
+  },
+  "labelModelName": {
+    "message": "Model Name"
+  },
+  "labelFontSize": {
+    "message": "Font Size"
+  },
+  "labelMaxLines": {
+    "message": "Max Lines"
+  },
+  "labelShowOriginal": {
+    "message": "Show original text"
+  },
+  "labelTtsProvider": {
+    "message": "Provider"
+  },
+  "labelElevenLabsKey": {
+    "message": "ElevenLabs API Key"
+  },
+  "labelGoogleTtsKey": {
+    "message": "Google Cloud API Key"
+  },
+  "labelVoice": {
+    "message": "Voice"
+  },
+  "btnSaveClose": {
+    "message": "Save & Close"
+  },
+  "sessionsTitle": {
+    "message": "Sessions"
+  },
+  "vocabTitle": {
+    "message": "Vocabulary Notes"
+  },
+  "searchVocab": {
+    "message": "Search vocabulary..."
+  },
+  "emptyVocabTitle": {
+    "message": "No vocabulary yet"
+  },
+  "emptyVocabHint": {
+    "message": "Highlight words on webpages to define and save them"
+  },
+  "placeholderReady": {
+    "message": "Ready to Translate"
+  },
+  "placeholderStart": {
+    "message": "Select source and press Start"
+  }
+}

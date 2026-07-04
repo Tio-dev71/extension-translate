@@ -1,0 +1,103 @@
+{
+  "appName": {
+    "message": "Tiodev - TranslatorApp",
+    "description": "Name of the extension"
+  },
+  "appDesc": {
+    "message": "Dịch giọng nói theo thời gian thực và trợ lý AI chuyên nghiệp. Cung cấp bởi Soniox, Deepgram & Ollama.",
+    "description": "Description of the extension"
+  },
+  "settingsTitle": {
+    "message": "Cài đặt"
+  },
+  "statusReady": {
+    "message": "Sẵn sàng"
+  },
+  "statusListening": {
+    "message": "Đang thu âm..."
+  },
+  "tabTranslation": {
+    "message": "Dịch thuật"
+  },
+  "tabAi": {
+    "message": "AI & Ollama"
+  },
+  "tabDisplay": {
+    "message": "Hiển thị"
+  },
+  "tabTts": {
+    "message": "Âm thanh"
+  },
+  "tabAbout": {
+    "message": "Thông tin"
+  },
+  "labelSttProvider": {
+    "message": "Nhà cung cấp STT"
+  },
+  "labelDeepgramKey": {
+    "message": "Khóa API Deepgram"
+  },
+  "labelSonioxKey": {
+    "message": "Khóa API Soniox"
+  },
+  "labelSourceLang": {
+    "message": "Ngôn ngữ nguồn"
+  },
+  "labelTargetLang": {
+    "message": "Ngôn ngữ đích"
+  },
+  "labelEnableOllama": {
+    "message": "Bật AI Offline (Ollama)"
+  },
+  "labelOllamaUrl": {
+    "message": "URL máy chủ Ollama"
+  },
+  "labelModelName": {
+    "message": "Tên Mô hình"
+  },
+  "labelFontSize": {
+    "message": "Cỡ chữ"
+  },
+  "labelMaxLines": {
+    "message": "Số dòng tối đa"
+  },
+  "labelShowOriginal": {
+    "message": "Hiển thị văn bản gốc"
+  },
+  "labelTtsProvider": {
+    "message": "Nhà cung cấp"
+  },
+  "labelElevenLabsKey": {
+    "message": "Khóa API ElevenLabs"
+  },
+  "labelGoogleTtsKey": {
+    "message": "Khóa API Google Cloud"
+  },
+  "labelVoice": {
+    "message": "Giọng đọc"
+  },
+  "btnSaveClose": {
+    "message": "Lưu & Đóng"
+  },
+  "sessionsTitle": {
+    "message": "Các phiên dịch"
+  },
+  "vocabTitle": {
+    "message": "Ghi chú Từ vựng"
+  },
+  "searchVocab": {
+    "message": "Tìm từ vựng..."
+  },
+  "emptyVocabTitle": {
+    "message": "Chưa có từ vựng nào"
+  },
+  "emptyVocabHint": {
+    "message": "Bôi đen từ trên trang web để tra nghĩa và lưu lại"
+  },
+  "placeholderReady": {
+    "message": "Sẵn sàng dịch thuật"
+  },
+  "placeholderStart": {
+    "message": "Chọn nguồn và nhấn Bắt đầu"
+  }
+}
