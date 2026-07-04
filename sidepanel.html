@@ -25,7 +25,7 @@
 
       <div class="status-area">
         <span id="status-indicator" class="status-dot disconnected"></span>
-        <span id="status-text" class="status-text">Ready</span>
+        <span id="status-text" class="status-text" data-i18n="statusReady">Ready</span>
       </div>
 
       <div class="source-controls">
@@ -153,7 +153,7 @@
           <polyline points="12 19 5 12 12 5" />
         </svg>
       </button>
-      <h2>Settings</h2>
+      <h2 data-i18n="settingsTitle">Settings</h2>
       <button id="btn-save-settings-top" class="icon-btn save-btn-top" title="Save & Close">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="20 6 9 17 4 12" />
@@ -163,17 +163,17 @@
 
     <div class="settings-body">
       <div class="settings-tabs">
-        <button class="settings-tab active" data-tab="tab-translation">Translation</button>
-        <button class="settings-tab" data-tab="tab-ai">AI & Ollama</button>
-        <button class="settings-tab" data-tab="tab-display">Display</button>
-        <button class="settings-tab" data-tab="tab-tts">TTS</button>
-        <button class="settings-tab" data-tab="tab-about">About</button>
+        <button class="settings-tab active" data-tab="tab-translation" data-i18n="tabTranslation">Translation</button>
+        <button class="settings-tab" data-tab="tab-ai" data-i18n="tabAi">AI & Ollama</button>
+        <button class="settings-tab" data-tab="tab-display" data-i18n="tabDisplay">Display</button>
+        <button class="settings-tab" data-tab="tab-tts" data-i18n="tabTts">TTS</button>
+        <button class="settings-tab" data-tab="tab-about" data-i18n="tabAbout">About</button>
       </div>
 
       <!-- Tab: Translation -->
       <div class="settings-tab-content active" id="tab-translation">
         <div class="settings-section">
-          <span class="field-label">STT Provider</span>
+          <span class="field-label" data-i18n="labelSttProvider">STT Provider</span>
           <select id="select-stt-provider">
             <option value="webspeech">🎙️ Web Speech API (Free)</option>
             <option value="deepgram">⚡ Deepgram (Fast)</option>
@@ -182,14 +182,14 @@
         </div>
 
         <div class="settings-section" id="section-deepgram-key">
-          <span class="field-label">Deepgram API Key</span>
+          <span class="field-label" data-i18n="labelDeepgramKey">Deepgram API Key</span>
           <div class="input-group">
             <input type="password" id="input-deepgram-key" placeholder="Enter Deepgram key..." autocomplete="off">
           </div>
         </div>
 
         <div class="settings-section" id="section-soniox-key" style="display:none;">
-          <span class="field-label">Soniox API Key</span>
+          <span class="field-label" data-i18n="labelSonioxKey">Soniox API Key</span>
           <div class="input-group">
             <input type="password" id="input-soniox-key" placeholder="Enter Soniox key..." autocomplete="off">
           </div>
@@ -198,7 +198,7 @@
         <div class="settings-section" id="section-languages">
           <div id="section-oneway-langs" class="field-row">
             <div class="field">
-              <span class="field-label">Source Language</span>
+              <span class="field-label" data-i18n="labelSourceLang">Source Language</span>
               <select id="select-source-lang">
                 <option value="auto">Auto-detect</option>
                 <optgroup label="Popular">
@@ -211,7 +211,7 @@
               </select>
             </div>
             <div class="field">
-              <span class="field-label">Target Language</span>
+              <span class="field-label" data-i18n="labelTargetLang">Target Language</span>
               <select id="select-target-lang">
                 <optgroup label="Popular">
                   <option value="vi">Vietnamese</option>
@@ -231,18 +231,18 @@
         <div class="settings-section">
           <label class="checkbox-option">
             <input type="checkbox" id="check-ollama-enabled">
-            <span class="checkbox-label">Enable Offline AI (Ollama)</span>
+            <span class="checkbox-label" data-i18n="labelEnableOllama">Enable Offline AI (Ollama)</span>
           </label>
           <p class="hint">Use local LLM for translation and interview assistance.</p>
         </div>
 
         <div id="section-ollama-details" style="display:none;">
           <div class="settings-section">
-            <span class="field-label">Ollama Server URL</span>
+            <span class="field-label" data-i18n="labelOllamaUrl">Ollama Server URL</span>
             <input type="text" id="input-ollama-url" placeholder="http://localhost:11434">
           </div>
           <div class="settings-section">
-            <span class="field-label">Model Name</span>
+            <span class="field-label" data-i18n="labelModelName">Model Name</span>
             <input type="text" id="input-ollama-model" placeholder="llama3">
           </div>
         </div>
@@ -252,18 +252,18 @@
       <div class="settings-tab-content" id="tab-display">
         <div class="settings-section">
           <div class="slider-field">
-            <span class="field-label">Font Size</span>
+            <span class="field-label" data-i18n="labelFontSize">Font Size</span>
             <input type="range" id="range-font-size" min="12" max="140" value="16">
             <span id="font-size-value" class="range-value">16px</span>
           </div>
           <div class="slider-field">
-            <span class="field-label">Max Lines</span>
+            <span class="field-label" data-i18n="labelMaxLines">Max Lines</span>
             <input type="range" id="range-max-lines" min="2" max="15" value="5">
             <span id="max-lines-value" class="range-value">5</span>
           </div>
           <label class="checkbox-option" style="margin-top: 8px;">
             <input type="checkbox" id="check-show-original" checked>
-            <span class="checkbox-label">Show original text</span>
+            <span class="checkbox-label" data-i18n="labelShowOriginal">Show original text</span>
           </label>
         </div>
       </div>
@@ -271,9 +271,10 @@
       <!-- Tab: TTS -->
       <div class="settings-tab-content" id="tab-tts">
         <div class="settings-section">
-          <span class="field-label">Provider</span>
+          <span class="field-label" data-i18n="labelTtsProvider">Provider</span>
           <select id="select-tts-provider">
             <option value="webspeech">🎙️ Web Speech — Free (Built-in)</option>
+            <option value="edge">🚀 Microsoft Edge TTS — Free</option>
             <option value="google">🌐 Google Chirp 3 HD — Premium</option>
             <option value="elevenlabs">✨ ElevenLabs — Premium</option>
           </select>
@@ -281,12 +282,12 @@
         </div>
 
         <div class="settings-section" id="tts-elevenlabs-settings" style="display:none;">
-          <span class="field-label">ElevenLabs API Key</span>
+          <span class="field-label" data-i18n="labelElevenLabsKey">ElevenLabs API Key</span>
           <div class="input-group">
             <input type="password" id="input-elevenlabs-key" placeholder="Enter key..." autocomplete="off">
           </div>
           <div class="field" style="margin-top: 8px;">
-            <span class="field-label">Voice</span>
+            <span class="field-label" data-i18n="labelVoice">Voice</span>
             <select id="select-tts-voice">
               <option value="21m00Tcm4TlvDq8ikWAM">Rachel — Female</option>
               <option value="EXAVITQu4vr4xnSDxMaL">Sarah — Female</option>
@@ -297,7 +298,7 @@
         </div>
 
         <div class="settings-section" id="tts-google-settings" style="display:none;">
-          <span class="field-label">Google Cloud API Key</span>
+          <span class="field-label" data-i18n="labelGoogleTtsKey">Google Cloud API Key</span>
           <div class="input-group">
             <input type="password" id="input-google-tts-key" placeholder="AIzaSy..." autocomplete="off">
           </div>
@@ -328,7 +329,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="20 6 9 17 4 12" />
           </svg>
-          Save & Close
+          <span data-i18n="btnSaveClose">Save & Close</span>
         </button>
       </div>
     </div>
@@ -343,7 +344,7 @@
           <polyline points="12 19 5 12 12 5" />
         </svg>
       </button>
-      <span class="sessions-title">Sessions</span>
+      <span class="sessions-title" data-i18n="sessionsTitle">Sessions</span>
     </div>
     <div id="sessions-list-panel" class="sessions-body">
       <div id="sessions-list"></div>
@@ -379,7 +380,7 @@
         </svg>
       </button>
       <div class="vocab-header-info">
-        <span class="vocab-title">Vocabulary Notes</span>
+        <span class="vocab-title" data-i18n="vocabTitle">Vocabulary Notes</span>
         <span id="vocab-count" class="vocab-count-badge">0</span>
       </div>
       <div class="vocab-header-actions">
@@ -404,7 +405,7 @@
         <circle cx="11" cy="11" r="8" />
         <line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
-      <input type="text" id="vocab-search" placeholder="Tìm từ vựng..." autocomplete="off">
+      <input type="text" id="vocab-search" placeholder="Tìm từ vựng..." data-i18n-placeholder="searchVocab" autocomplete="off">
     </div>
 
     <div id="vocab-list" class="vocab-list">
@@ -416,8 +417,8 @@
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
       </svg>
-      <p class="vocab-empty-title">Chưa có từ vựng nào</p>
-      <p class="vocab-empty-hint">Bôi đen từ trên trang web để tra nghĩa và lưu lại</p>
+      <p class="vocab-empty-title" data-i18n="emptyVocabTitle">Chưa có từ vựng nào</p>
+      <p class="vocab-empty-hint" data-i18n="emptyVocabHint">Bôi đen từ trên trang web để tra nghĩa và lưu lại</p>
     </div>
   </div>
 
@@ -426,6 +427,7 @@
   <script src="js/elevenlabs-tts.js"></script>
   <script src="js/google-tts.js"></script>
   <script src="js/web-speech-tts.js"></script>
+  <script src="js/edge-tts.js"></script>
   <script src="js/deepgram-stt.js"></script>
   <script src="js/soniox-stt.js"></script>
   <script src="js/ocr.js"></script>

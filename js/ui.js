@@ -2,6 +2,21 @@
  * Transcript UI — Transifyr Premium version
  */
 
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key) {
+            el.innerHTML = chrome.i18n.getMessage(key) || el.innerHTML;
+        }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (key) {
+            el.setAttribute('placeholder', chrome.i18n.getMessage(key) || el.getAttribute('placeholder'));
+        }
+    });
+});
+
 class TranscriptUI {
     constructor(container) {
         this.container = container;
@@ -113,8 +128,8 @@ class TranscriptUI {
                         <line x1="12" y1="19" x2="12" y2="23"/>
                         <line x1="8" y1="23" x2="16" y2="23"/>
                     </svg>
-                    <p style="font-weight: 500; letter-spacing: 0.5px;">Ready to Translate</p>
-                    <p style="font-size: 11px; opacity: 0.5; margin-top: -8px;">Select source and press Start</p>
+                    <p style="font-weight: 500; letter-spacing: 0.5px;">${chrome.i18n.getMessage('placeholderReady') || 'Ready to Translate'}</p>
+                    <p style="font-size: 11px; opacity: 0.5; margin-top: -8px;">${chrome.i18n.getMessage('placeholderStart') || 'Select source and press Start'}</p>
                 </div>
             </div>
         `;
@@ -141,7 +156,7 @@ class TranscriptUI {
             <div class="listening-waves">
                 <span></span><span></span><span></span><span></span><span></span>
             </div>
-            <p>Capturing Audio...</p>
+            <p>${chrome.i18n.getMessage('statusListening') || 'Capturing Audio...'}</p>
         `;
         this.contentEl.appendChild(indicator);
     }

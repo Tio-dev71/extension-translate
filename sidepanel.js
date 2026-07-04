@@ -32,7 +32,7 @@ class App {
     settingsManager.onChange((s) => this._applySettings(s));
     
     audioPlayer.init();
-    for (const tts of [elevenLabsTTS, googleTTS]) {
+    for (const tts of [elevenLabsTTS, googleTTS, edgeTTS]) {
       tts.onAudioChunk = (b64) => audioPlayer.enqueue(b64);
       tts.onError = (err) => this._showToast(err, 'error');
     }
@@ -497,6 +497,8 @@ class App {
           elevenLabsTTS.speak(text, { voiceId: s.elevenlabs_voice });
       } else if (provider === 'google' && typeof googleTTS !== 'undefined') {
           googleTTS.speak(text, { voice: s.google_voice });
+      } else if (provider === 'edge' && typeof edgeTTS !== 'undefined') {
+          edgeTTS.speak(text);
       } else {
           webSpeechTTS.speak(text);
       }
